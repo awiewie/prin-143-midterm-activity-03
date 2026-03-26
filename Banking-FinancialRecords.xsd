@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema 
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    targetNamespace="https://www.example.com"
+    xmlns="https://www.example.com"
+    elementFormDefault="qualified">
+
+    <xs:element name="banktransaction">
+        <xs:complexType>
+            <xs:sequence>
+                
+                <xs:element name="name" type="xs:string"/>
+
+                <xs:element name="amount">
+                    <xs:simpleType>
+                        <xs:restriction base="xs:decimal">
+                            <xs:minExclusive value="0"/>
+                        </xs:restriction>
+                    </xs:simpleType>
+                </xs:element>
+
+                <xs:element name="date" type="xs:date"/>
+
+                <xs:element name="time" type="xs:time"/>
+
+                <xs:element name="branch">
+                    <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                            <xs:enumeration value="Malolos"/>
+                            <xs:enumeration value="Manila"/>
+                            <xs:enumeration value="Quezon City"/>
+                        </xs:restriction>
+                    </xs:simpleType>
+                </xs:element>
+
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

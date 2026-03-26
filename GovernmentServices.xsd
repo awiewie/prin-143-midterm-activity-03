@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema 
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    targetNamespace="https://www.example.com"
+    xmlns="https://www.example.com"
+    elementFormDefault="qualified">
+
+    <xs:element name="election">
+        <xs:complexType>
+            <xs:sequence>
+
+                <xs:element name="candidate" type="xs:string"/>
+                <xs:element name="formerly" type="xs:string"/>
+                <xs:element name="education" type="xs:string"/>
+
+                <xs:element name="fundsRaised">
+                    <xs:simpleType>
+                        <xs:restriction base="xs:integer">
+                            <xs:minInclusive value="0"/>
+                        </xs:restriction>
+                    </xs:simpleType>
+                </xs:element>
+
+                <xs:element name="party" type="xs:string"/>
+
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

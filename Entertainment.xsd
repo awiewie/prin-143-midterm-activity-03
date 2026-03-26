@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema 
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    targetNamespace="https://www.example.com"
+    xmlns="https://www.example.com"
+    elementFormDefault="qualified">
+
+    <xs:element name="movie">
+        <xs:complexType>
+            <xs:sequence>
+
+                <xs:element name="release">
+                    <xs:simpleType>
+                        <xs:restriction base="xs:gYear">
+                            <xs:minInclusive value="1900"/>
+                            <xs:maxInclusive value="2100"/>
+                        </xs:restriction>
+                    </xs:simpleType>
+                </xs:element>
+
+                <xs:element name="title" type="xs:string"/>
+                <xs:element name="director" type="xs:string"/>
+
+                <xs:element name="rating">
+                    <xs:simpleType>
+                        <xs:restriction base="xs:decimal">
+                            <xs:minInclusive value="0"/>
+                            <xs:maxInclusive value="10"/>
+                        </xs:restriction>
+                    </xs:simpleType>
+                </xs:element>
+
+                <xs:element name="genre">
+                    <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                            <xs:enumeration value="Action"/>
+                            <xs:enumeration value="Comedy"/>
+                            <xs:enumeration value="Drama"/>
+                            <xs:enumeration value="Thriller"/>
+                            <xs:enumeration value="Horror"/>
+                        </xs:restriction>
+                    </xs:simpleType>
+                </xs:element>
+
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>
